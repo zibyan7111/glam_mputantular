@@ -1,7 +1,6 @@
 <?php 
 session_start();
 
-// PROTEKSI WAJIB LOGIN
 if (!isset($_SESSION['user_id'])) {
     header("Location: login.php?pesan=wajib_login");
     exit;
@@ -12,7 +11,6 @@ include "koneksi.php";
 $kode = isset($_GET['kode']) ? mysqli_real_escape_string($koneksi, $_GET['kode']) : '';
 $user_id_login = $_SESSION['user_id'];
 
-// Ambil data tiket milik user yang login dari MySQL
 $query = mysqli_query($koneksi, "SELECT * FROM tb_tiket WHERE kode_tiket = '$kode' AND id_user = $user_id_login");
 $tiket = mysqli_fetch_assoc($query);
 
