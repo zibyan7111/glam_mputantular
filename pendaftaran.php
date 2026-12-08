@@ -1,7 +1,6 @@
 <?php 
 session_start();
 
-// PROTEKSI WAJIB LOGIN (WAJIB MEMBUAT AKUN TERLEBIH DAHULU)
 if (!isset($_SESSION['user_id'])) {
     header("Location: login.php?pesan=wajib_login");
     exit;
@@ -36,7 +35,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         $kode_tiket = 'TKT-MPU-' . rand(100000, 999999);
 
-        // INSERT DENGAN FOREIGN KEY ID_USER NOT NULL
         $query = "INSERT INTO tb_tiket 
                   (kode_tiket, id_user, nama_pemohon, nomor_identitas, nama_instansi, alamat_email, nomor_telepon, kategori_pemohon, jenis_layanan, tanggal_kunjungan, jumlah_peserta, status_akses) 
                   VALUES 
@@ -54,7 +52,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 include "layout/header.php"; 
 ?>
 
-<!-- NOTIFIKASI TOAST -->
 <div class="toast-container">
   <?php if (!empty($pesan_error)): ?>
     <div class="toast toast-danger">

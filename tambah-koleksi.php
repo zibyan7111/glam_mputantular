@@ -11,7 +11,7 @@ if (($_SESSION['role'] ?? 'pengunjung') !== 'admin') {
     exit;
 }
 
-include "koneksi.php";
+// include "koneksi.php";
 
 $error = "";
 
@@ -27,7 +27,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $deskripsi        = trim($_POST['deskripsi'] ?? '');
     $is_featured      = isset($_POST['is_featured']) ? 1 : 0;
 
-    // Default gambar jika admin tidak mengunggah file
     $path_gambar = "images/naskah kakawin.jpg";
 
     if (isset($_FILES['gambar']) && $_FILES['gambar']['error'] === UPLOAD_ERR_OK) {
